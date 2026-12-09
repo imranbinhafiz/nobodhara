@@ -1,63 +1,86 @@
-# Nobodhara (নবধারা) — Pharmacy Frontend Demo
+# Nobodhara (নবধারা) Pharmacy
 
-A frontend-only demo of a pharmacy business: a customer storefront and an admin dashboard (inventory, purchases, POS, orders, prescriptions, reports) in one React app. All data is mock data kept in the browser (LocalStorage). No backend, no real payments, no real authentication.
+A friendly online pharmacy with two sides: a **shop for customers** and a **control panel for the pharmacy team**.
 
-> The business details are demo placeholders. Prices, stock and reviews are sample data, not real offers.
+*This is a demo. All medicines, prices and people shown are sample data.*
 
-## Stack
-React, Vite, JavaScript, React Router (HashRouter), Tailwind CSS, shadcn/ui-style components (Radix), Lucide icons, Recharts, React Hook Form + Zod, Zustand.
+---
 
-## Run locally
-```bash
-npm install
-npm run dev      # opens on your network too, so you can test on your phone
-npm run build    # production build into /dist
-```
+## 🛍️ For Customers
 
-## Two views, one app
-| View | URL (hash) | How to switch |
-|------|------------|---------------|
-| Customer storefront | `#/` | "Customer View" button in the admin header |
-| Admin dashboard | `#/admin` | "Open Admin Dashboard" link in the storefront top bar |
+### Find what you need, fast
+- **Smart search.** Start typing a medicine name and suggestions appear instantly. Search by brand (like *Napa*) or by generic name (like *Paracetamol*).
+- **Easy browsing.** Shop by category: Medicines, Vitamins, Baby Care, Personal Care, Skin Care, Women's Care, Men's Care, Dental Care, Diabetes Care, Medical Devices, Surgical Products and Wellness.
+- **Simple filters.** Narrow things down by price or manufacturer, sort by popularity or price, and switch between a grid or a list.
+- **Clear product pages.** See the strength, pack size, price and whether a prescription is needed.
 
-## Demo walkthrough
-1. Storefront → search a medicine → open it → add to cart → checkout → place the demo order (prescription items ask for a file; nothing is auto-approved).
-2. Switch to Admin → **Orders** → open the new order → move it through Confirm → Process → Ready → Delivered. Delivering deducts stock (earliest expiry first) and records the sale.
-3. **Inventory** → note the stock → **Purchases** → record a purchase → stock rises and a movement is logged.
-4. **Point of Sale** → sell a product (barcode field works with the sample barcodes) → stock falls → print the receipt.
-5. **Sales** / **Reports** → figures update from the transactions. Refund a sale to return units to their batches.
-6. Back in the storefront → **Account → Orders** shows the status you set in admin.
+### Order with confidence
+- **Cart.** Add items, change quantities, and see your total and delivery charge update instantly.
+- **Wishlist.** Tap the heart to save things for later.
+- **Quick checkout.** Enter your address, pick how you'd like to pay, and place your order.
+- **Special offers.** One page shows every discounted product.
 
-Admin → **Settings → Reset demo data** restores the original sample data.
+### Prescriptions made simple
+- **Upload your prescription** straight from your phone or computer.
+- A pharmacist **reviews every one personally** before anything is confirmed.
 
-## Project structure
-```
-src/
-  App.jsx               all routes (storefront + admin)
-  layouts/              StoreLayout, AdminLayout
-  pages/                storefront pages, account pages
-  pages/admin/          Overview, Products, Categories, Inventory, Purchases, Suppliers,
-                        Sales, POS, Orders, Customers, Prescriptions, Expenses,
-                        Payments, Reports, Staff, Settings
-  components/           Button, Field, Modal, PageBits, SearchBox, Receipt, ProductCard, ...
-  data/                 sample products, categories, suppliers, customers, staff, seed
-  store/useDemoStore.js single Zustand store, persisted to LocalStorage
-  utils/                inventory (FEFO), analytics, calculations, currency, date, csv, i18n
-```
+### Your own account
+- **Track your orders** from placed to delivered.
+- **Save your addresses**, such as Home and Office.
+- **Update your profile** whenever you like.
 
-Stock is never stored per product: it is derived from batches. Dashboard and report numbers are derived from sales, purchases and expenses, not hard-coded.
+### Made for your phone
+- Big, easy buttons and a handy menu along the bottom of the screen.
+- Available in **English and বাংলা**.
 
-## Deploy to GitHub Pages
-1. Push this project to a GitHub repository (branch `main`).
-2. On GitHub: Settings → Pages → Source: **GitHub Actions**.
-3. Every push to `main` builds and deploys automatically (`.github/workflows/deploy.yml`).
+---
 
-`vite.config.js` uses `base: './'` and the app uses `HashRouter`, so it works under any repository name and nested routes do not 404.
+## 🏥 For the Pharmacy Team
 
-## Design rules
-- Mobile-first: designed at 375px, then enhanced for tablet and desktop.
-- 16px form inputs on mobile, 44px minimum tap targets, safe-area padding for notched phones.
-- Palette and tokens live in `src/index.css`; Tailwind maps them in `tailwind.config.js`.
+### A clear view of the business
+- **Overview.** Today's sales, charts, and helpful alerts about low stock and medicines close to expiry, all on one page.
+- **Search anywhere.** Find any product, customer or order in seconds.
+- **Notifications.** A bell that tells you what needs attention.
+- **Quick actions.** One-tap shortcuts for the jobs you do most.
 
-## Moving to a real backend later
-Components read and write through the store actions (`placeOrder`, `completePosSale`, `addPurchase`, ...). Replace those actions with API calls (PERN) without changing the page components.
+### Selling
+- **Counter sales (Point of Sale).** Search or scan a barcode, add items, take payment and print a receipt.
+- **Online orders.** Follow each order step by step: Confirmed, Processing, Ready, Delivered.
+- **Sales history.** Look back at any sale, reprint a receipt, or give a refund with one click. Refunded medicines go back on the shelf automatically.
+
+### Stock you can trust
+- **Inventory by batch.** Every delivery is tracked with its own expiry date.
+- **Oldest stock sells first**, so less medicine goes to waste.
+- **Stock never goes below zero.**
+- **Purchases.** Record what you buy from suppliers and your stock updates by itself.
+- **Adjustments.** Fix a count or record damaged goods. Every change is remembered.
+- **Suppliers.** Keep all your supplier details in one place.
+
+### Products and customers
+- **Products.** Add, edit and hide products, set prices and upload photos.
+- **Categories.** Organise your products the way you like.
+- **Customers.** See who your customers are and what they have ordered.
+
+### Prescriptions
+- A dedicated page for **uploaded prescriptions**. The pharmacist reviews each one, then approves or declines it. Nothing is ever approved automatically.
+
+### Money and reports
+- **Expenses.** Note down rent, salaries, bills and other costs.
+- **Payments.** See money coming in and going out.
+- **Reports.** Sales, profit, best sellers, stock and expiry, shown with easy charts. Export any list to a spreadsheet.
+- **Real profit.** Profit is worked out from what you actually paid for each batch, so the numbers are honest.
+
+### Your team
+- **Staff and roles.** Owner, Manager, Pharmacist, Cashier and Inventory Staff, each with a clear description of what they do.
+- **Settings.** Add your pharmacy name, address and phone, choose your invoice style and receipt message, set delivery rules, pick your language, and decide which alerts you want.
+- **Printable receipts** for every sale.
+
+---
+
+## 💡 Try it yourself
+
+1. Search for a medicine and place an order as a customer.
+2. Open the **Admin Dashboard** (the link in the green bar at the top) and move that order to *Delivered*.
+3. Watch your stock, sales and reports update.
+
+Want a fresh start? Go to **Admin → Settings → Reset Demo Data**.

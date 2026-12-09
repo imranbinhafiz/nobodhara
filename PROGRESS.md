@@ -50,6 +50,7 @@ Audit: every page file existed on disk and was consistent with the store/utils, 
 - [x] Home page hero photo tried, then removed at the user's request (hero stays text-only)
 - [x] Category tiles redo: moved the used photos from `public/shp by category/` into `public/prdct_img/` as `cat-*.jpg` (prescription, baby, devices, personal, mens, wellness, womens). Home "Shop by category" now uses `<CategoryImage>` (one styled photo per category, no pads / generic pack shots; Women's Care = hair-care photo)
 - [x] Replaced low-quality product photos: toothpaste/mouthwash → `oral-care.jpg`; thermometer/BP monitor/oximeter → `cat-devices.jpg`; capsules → `cat-prescription.jpg`; baby wipes → pipette baby set
+- [x] README rewritten for non-technical readers (what it is, how to open it, storefront + admin features, 5-minute tour, reset). The old technical README is now `DEVELOPER.md`
 - [ ] Unused photos left in `public/shp by category/`: Bouillotte hot-water bag, ONESTEP gym. Not used yet in `prdct_img`: `N1 ...` (hair care), `OCBON` (loose pads), `Shombhob.com ...` (could not be opened by the file tool, check the filename). Add a photo for Digital Weighing Scale and Pulse Oximeter if wanted
 - [ ] Leftover `src/StoreLayout.tmp` (copy of `layouts/StoreLayout.jsx`): safe to delete by hand
 
